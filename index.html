@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Présentation de mon projet</title>
+  <style>
+    /* Style épuré type Red Blob Games */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background-color: #fcfcfc;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 { border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+    h2 { margin-top: 40px; color: #1a5fb4; }
+    .encadre {
+      background: #eef4fc;
+      border-left: 4px solid #1a5fb4;
+      padding: 15px 20px;
+      margin: 25px 0;
+      border-radius: 4px;
+    }
+    .zone-interactive {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      margin: 30px 0;
+    }
+    polygon {
+      fill: #dce8f8;
+      stroke: #1a5fb4;
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill 0.2s;
+    }
+    polygon:hover { fill: #f9d06b; }
+  </style>
+</head>
+<body>
+
+  <h1>Nom de mon projet</h1>
+  <p>Bienvenue sur la page de présentation interactive de mon projet.</p>
+
+  <div class="encadre">
+    <strong>Objectif :</strong> Expliquez ici en deux phrases l'idée principale de votre projet.
+  </div>
+
+  <h2>1. Exploration interactive</h2>
+  <p>Cliquez sur un hexagone ci-dessous pour afficher les détails d'une partie du projet :</p>
+
+  <div class="zone-interactive">
+    <svg width="320" height="170" viewBox="0 0 320 170">
+      <polygon points="80,20 120,43 120,89 80,112 40,89 40,43" onclick="afficherInfo('Étape 1 : Conception et architecture de base.')" />
+      <polygon points="160,20 200,43 200,89 160,112 120,89 120,43" onclick="afficherInfo('Étape 2 : Développement des fonctionnalités clés.')" />
+      <polygon points="240,20 280,43 280,89 240,112 200,89 200,43" onclick="afficherInfo('Étape 3 : Tests et mise en ligne sur GitHub.')" />
+    </svg>
+    <p id="texte-info" style="font-weight: bold; color: #1a5fb4;">Cliquez sur une case...</p>
+  </div>
+
+  <h2>2. Détails techniques</h2>
+  <p>Ajoutez ici vos explications, vos schémas ou vos liens.</p>
+
+  <script>
+    function afficherInfo(message) {
+      document.getElementById('texte-info').textContent = message;
+    }
+  </script>
+
+</body>
+</html>
