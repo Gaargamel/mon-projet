@@ -5,14 +5,31 @@ author: batiste
 project: grid-generation
 ---
 
-La première étape consiste à créé des plaques tectonique et d'assossier tous les tuiles à une plaque. 
+La première étape consiste à créé des plaques tectonique et d’associer tous les tuiles à une plaque. 
+
+## Generate Tectonics Plates
+
+### Generate Plates and assign Tiles 
+
+Assign all tile to one plate. 
+Process influence grow to keep same tile plate grouped
+
+### Calculate Tiles Boundary Interaction
+interaction 
+
+#### Determine wich interaction Type 
+
+```python
+vect AB = (1, 2, 3)
+print(v)
+```
+
+## Ca
+
 
 ## Titre principal
 
-Texte...
 
-### Sous-titre
+## Titre principal
 
-Texte...
-
-#### Sous-sous-titre
+## Titre principal
