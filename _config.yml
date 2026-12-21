@@ -1,4 +1,18 @@
 theme: jekyll-theme-cayman
-header_pages:
-  - about.md
-  - contact.md
+
+title: Mon projet
+baseurl: "/mon-site"
+
+navigation:
+  - title: Accueil
+    url: /
+  - title: Génération
+    url: /generation
+  - title: Tectonique
+    url: /tectonique
+  - title: Documentation
+    url: /documentation
+  - title: About
+    url: /about
+  - title: Contact
+    url: /contact
