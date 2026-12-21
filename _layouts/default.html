@@ -23,17 +23,9 @@
       </div>
     </header>
 
-    {% assign show_project_navigation = false %}
-    {% if page.url contains "/projects/" or page.project or page.project_key %}
-      {% assign show_project_navigation = true %}
-    {% endif %}
-
-    <div id="banner"{% if show_project_navigation %} class="has-project-subnav"{% endif %}>
+    <div id="banner" class="has-projects">
       <span id="logo"></span>
-      {% if show_project_navigation %}
-        {% include project-navigation.html %}
-      {% endif %}
-      <a href="{{ site.github.repository_url }}" class="button fork"><strong>View On GitHub</strong></a>
+      {% include project-navigation.html %}
       {% if site.show_downloads %}
         <div class="downloads">
           <span>Downloads:</span>
@@ -45,8 +37,27 @@
       {% endif %}
     </div><!-- end banner -->
 
-    <div class="wrapper">
-      <nav>
+    {% if page.project %}
+      {% assign selected_project = site.data.projects | where: "slug", page.project | first %}
+      {% assign selected_project_articles = site.posts | where: "project", page.project | sort: "date" | reverse %}
+    {% endif %}
+
+    <div class="wrapper{% if page.project %} project-article-layout{% endif %}">
+      {% if page.project %}
+        <aside class="project-article-sidebar" aria-label="Articles du projet {{ selected_project.title }}">
+          <h2>{{ selected_project.title }}</h2>
+          <ul>
+            {% for post in selected_project_articles %}
+              <li>
+                <a href="{{ post.url | relative_url }}" {% if post.url == page.url %}aria-current="page"{% endif %}>
+                  {{ post.title }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </aside>
+      {% endif %}
+      <nav class="article-toc" aria-label="Titres et sous-titres de l’article">
         <ul></ul>
       </nav>
       <section>

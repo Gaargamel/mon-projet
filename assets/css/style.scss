@@ -92,8 +92,77 @@
   box-shadow: inset 0 0 0 1px #dba500;
 }
 
-#banner.has-project-subnav .fork {
-  display: none;
+.contact-github-link {
+  display: inline-block;
+  padding: 10px 12px;
+  color: #333;
+  font-weight: 700;
+  background: linear-gradient(#ffe788, #ffce38);
+  border: 1px solid #dba500;
+  border-radius: 2px;
+}
+
+.contact-github-link:hover {
+  color: #111;
+  text-decoration: none;
+  background: #ffe788;
+}
+
+.project-article-layout {
+  display: grid;
+  grid-template-columns: 180px 180px minmax(0, 590px);
+  align-items: start;
+  gap: 20px;
+  width: 990px;
+  margin: 190px auto 20px;
+}
+
+.project-article-sidebar {
+  position: sticky;
+  top: 220px;
+  max-height: calc(100vh - 230px);
+  padding: 12px;
+  overflow-y: auto;
+  background: #fbfbfb;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+}
+
+.project-article-sidebar h2 {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.project-article-sidebar ul {
+  padding: 0;
+  list-style: none;
+  list-style-image: none;
+}
+
+.project-article-sidebar li {
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.project-article-sidebar a[aria-current="page"] {
+  color: #111;
+  font-weight: 700;
+  background: #ffe788;
+}
+
+.project-article-layout > nav {
+  position: sticky;
+  top: 220px;
+  width: auto;
+  max-height: calc(100vh - 230px);
+  margin: 0;
+  overflow-y: auto;
+  text-align: right;
+}
+
+.project-article-layout > section {
+  width: 590px;
+  margin: 0;
 }
 
 section {
@@ -161,13 +230,51 @@ section {
   }
 }
 
+@media print, screen and (max-width: 1060px) {
+  .wrapper.project-article-layout {
+    display: block;
+    width: auto;
+    margin: 0;
+  }
+
+  .project-article-sidebar {
+    position: static;
+    width: 100%;
+    max-width: 600px;
+    max-height: none;
+    margin: 190px auto 0;
+  }
+
+  .project-article-layout > nav {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    max-height: none;
+    margin: 16px auto;
+    text-align: left;
+  }
+
+  .project-article-layout > section {
+    width: auto;
+    max-width: 600px;
+    margin: 20px auto;
+  }
+}
+
+@media print, screen and (min-width: 481px) and (max-width: 720px) {
+  .project-article-sidebar {
+    margin-top: 130px;
+  }
+}
+
 @media print, screen and (max-width: 480px) {
   .site-header-row {
     flex-wrap: wrap;
     gap: 4px 12px;
   }
 
-  #banner.has-project-subnav {
+  #banner.has-projects {
     position: relative;
     top: auto;
     left: auto;
@@ -179,11 +286,11 @@ section {
     padding: 0;
   }
 
-  #banner.has-project-subnav #logo {
+  #banner.has-projects #logo {
     display: none;
   }
 
-  #banner.has-project-subnav .project-subnav {
+  #banner.has-projects .project-subnav {
     position: static;
     justify-content: center;
     width: 100%;
@@ -200,5 +307,9 @@ section {
 
   section {
     margin-top: 5px;
+  }
+
+  .project-article-sidebar {
+    margin-top: 12px;
   }
 }
