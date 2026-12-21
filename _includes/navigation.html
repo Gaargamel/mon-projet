@@ -1,5 +1,10 @@
 <nav class="site-tabs" aria-label="Navigation principale">
   {% for item in site.data.navigation %}
-    <a href="{{ item.link | relative_url }}">{{ item.name }}</a>
+    <a
+      href="{{ item.link | relative_url }}"
+      {% if page.url == item.link %}aria-current="page"{% endif %}
+    >
+      {{ item.name }}
+    </a>
   {% endfor %}
 </nav>
