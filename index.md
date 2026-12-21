@@ -123,10 +123,11 @@ Cliquez sur un hexagone ci-dessous pour découvrir les différentes parties du p
 
     tab.addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-      event.preventEventDefault;
+      event.preventDefault();
       const direction = event.key === 'ArrowRight' ? 1 : -1;
-      tabs[(index + direction + tabs.length) % tabs.length].focus();
-      tabs[(index + direction + tabs.length) % tabs.length].click();
+      const nextTab = tabs[(index + direction + tabs.length) % tabs.length];
+      nextTab.focus();
+      nextTab.click();
     });
   });
 })();
