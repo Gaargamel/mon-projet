@@ -1,1 +1,5 @@
 theme: jekyll-theme-cayman
+yaml
+header_pages:
+  - about.md
+  - contact.md
