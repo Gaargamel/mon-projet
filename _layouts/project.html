@@ -1,0 +1,22 @@
+---
+layout: page
+---
+<p><a href="{{ '/projects/' | relative_url }}">&larr; Tous les projets</a></p>
+
+{% assign project_posts = site.posts | where: "project", page.project_key | sort: "date" | reverse %}
+
+{% if project_posts.size > 0 %}
+  <ul class="project-articles">
+    {% for post in project_posts %}
+      <li>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p class="project-article-date">{{ post.date | date_to_string }}</p>
+        {{ post.excerpt }}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Aucun article pour le moment.</p>
+{% endif %}
+
+{{ content }}
