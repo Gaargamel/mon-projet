@@ -1,4 +1,4 @@
 ---
 layout: default
-title: Génération
+title: Contact
 ---
