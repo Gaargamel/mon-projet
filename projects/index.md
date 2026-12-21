@@ -4,6 +4,8 @@ title: Projet
 permalink: /projects/
 ---
 
+# Projet
+
 Choisissez un projet pour parcourir ses articles.
 
 <div class="project-grid">
