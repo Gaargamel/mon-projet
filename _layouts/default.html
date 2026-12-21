@@ -21,11 +21,13 @@
         {% include navigation.html %}
         <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
       </div>
+      <h1>{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
+      <p>{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
     </header>
 
-    <div id="banner" class="has-projects">
+    <div id="banner">
       <span id="logo"></span>
-      {% include project-navigation.html %}
+      <a href="{{ site.github.repository_url }}" class="button fork"><strong>View On GitHub</strong></a>
       {% if site.show_downloads %}
         <div class="downloads">
           <span>Downloads:</span>
@@ -37,27 +39,8 @@
       {% endif %}
     </div><!-- end banner -->
 
-    {% if page.project %}
-      {% assign selected_project = site.data.projects | where: "slug", page.project | first %}
-      {% assign selected_project_articles = site.posts | where: "project", page.project | sort: "date" | reverse %}
-    {% endif %}
-
-    <div class="wrapper{% if page.project %} project-article-layout{% endif %}">
-      {% if page.project %}
-        <aside class="project-article-sidebar" aria-label="Articles du projet {{ selected_project.title }}">
-          <h2>{{ selected_project.title }}</h2>
-          <ul>
-            {% for post in selected_project_articles %}
-              <li>
-                <a href="{{ post.url | relative_url }}" {% if post.url == page.url %}aria-current="page"{% endif %}>
-                  {{ post.title }}
-                </a>
-              </li>
-            {% endfor %}
-          </ul>
-        </aside>
-      {% endif %}
-      <nav class="article-toc" aria-label="Titres et sous-titres de l’article">
+    <div class="wrapper">
+      <nav>
         <ul></ul>
       </nav>
       <section>

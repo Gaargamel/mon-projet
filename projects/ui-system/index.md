@@ -1,6 +1,6 @@
 ---
 layout: project
-title: projet2
-project_key: projet2
+title: UI System
+project_key: ui-system
 description: Conception et évolution du système d’interface.
 ---

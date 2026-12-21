@@ -1,6 +1,6 @@
-- title: Hexagon Game
-  slug: hexagon-game
+- title: Grid Generation
+  slug: grid-generation
   description: Génération de grilles, de terrains et de biomes.
-- title: projet2
-  slug: projet2
+- title: UI System
+  slug: ui-system
   description: Conception et évolution du système d’interface.

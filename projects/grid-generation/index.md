@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Hexagon Game
-project_key: hexagon-game
+title: Grid Generation
+project_key: grid-generation
 description: Génération de grilles, de terrains et de biomes.
 ---
