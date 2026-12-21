@@ -1,6 +1,4 @@
-
-markdown
 ---
-title: Contact
-permalink: /contact/
+layout: default
+title: Génération
 ---
