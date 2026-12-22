@@ -1,0 +1,53 @@
+Gestion des textures et des transitions entre les biomes
+
+1. Objectif
+
+Chaque tile hexagonale possède un biome qui détermine sa texture.
+
+L'objectif est d'utiliser un seul matériau pour afficher les différentes textures en fonction du biome, puis de créer des transitions visuelles entre les tiles.
+
+La géométrie est composée de trois éléments :
+
+Tiles : les hexagones qui constituent la carte.
+
+Bridges : les morceaux de géométrie qui relient deux hexagones.
+
+Triangles : les morceaux triangulaires qui bouchent les espaces restants entre trois hexagones.
+
+Les tiles ne se touchent pas directement. Les bridges et les triangles assurent la continuité visuelle entre elles.
+
+2. Utiliser un Texture2DArray
+
+Pour éviter de créer un matériau différent pour chaque biome, toutes les textures sont regroupées dans un seul Texture2DArray.
+
+Chaque texture possède un index :
+
+Index 0 : herbe
+
+Index 1 : désert
+
+Index 2 : neige
+
+Index 3 : forêt
+
+Toutes les textures doivent avoir les mêmes dimensions et le même format.
+
+Le matériau utilise cet index pour sélectionner la bonne texture dans le Texture2DArray.
+
+3. Transmettre le biome avec les UV
+
+Le Blueprint transmet les informations du biome au matériau lors de la création des meshes avec Create Mesh Section.
+
+On utilise plusieurs canaux UV pour transporter les informations :
+
+UV0 : coordonnées UV classiques, calculées à partir de la position des sommets. Cela permet d'avoir des textures qui suivent la position de la géométrie.
+
+UV1 : index du biome.
+
+UV2 : informations supplémentaires sur les biomes lorsque plusieurs textures doivent être mélangées.
+
+Pour UV1 et UV2, on utilise les deux composantes du Vector2D pour stocker des index.
+
+Dans le matériau, Texture Coordinate permet de récupérer les informations correspondantes grâce au Coordinate Index.
+
+On peut ensuite utiliser ces valeurs pour sélectionner les textures du Texture2DArra
